@@ -1,0 +1,34 @@
+{
+  "name": "stellar-indexer-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade Stellar blockchain indexing API monorepo",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:generate": "pnpm --filter @stellar-indexer/db run db:generate",
+    "db:migrate": "pnpm --filter @stellar-indexer/db run db:migrate",
+    "db:studio": "pnpm --filter @stellar-indexer/db run db:studio",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.dev.yml up -d",
+    "docker:down": "docker compose -f infrastructure/docker/docker-compose.dev.yml down",
+    "docker:logs": "docker compose -f infrastructure/docker/docker-compose.dev.yml logs -f"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "typescript": "^5.3.3",
+    "turbo": "^2.0.3",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.1.0",
+    "@typescript-eslint/parser": "^7.1.0",
+    "prettier": "^3.2.5"
+  },
+  "packageManager": "pnpm@9.1.0"
+}
